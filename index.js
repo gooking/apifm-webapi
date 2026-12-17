@@ -87,12 +87,6 @@ module.exports = {
   },
   request: baseRequest,
   requestX: request,
-  queryMobileLocation: (mobile = '') => {
-    return request('/common/mobile-segment/location', false, 'get', { mobile })
-  },
-  nextMobileSegment: (data) => {
-    return request('/common/mobile-segment/next', false, 'post', data)
-  },
   queryMobileLocationV2: (mobile = '') => {
     return request(COMMON_BASE_URL + subDomain + '/common/mobile-segment/location', false, 'get', { mobile })
   },
@@ -206,17 +200,9 @@ module.exports = {
     })
   },
   checkReferrer: (referrer) => {
-    return request('/user/check-referrer', true, 'get', {
+    return request(COMMON_BASE_URL + subDomain + '/user/check-referrer', false, 'get', {
       referrer
     })
-  },
-  addTempleMsgFormid: (token, type, formId) => {
-    return request('/template-msg/wxa/formId', true, 'post', {
-      token, type, formId
-    })
-  },
-  sendTempleMsg: (data) => {
-    return request('/template-msg/put', true, 'post', data)
   },
   payVariableUrl: (url, data) => {
     return request(url, true, 'post', data)
@@ -264,7 +250,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/pay/query', false, 'get', { token, outTradeId })
   },
   wxpaySaobei: (data) => {
-    return request('/pay/lcsw/wxapp', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/lcsw/wxapp', false, 'post', data)
   },
   wxpayWepayez: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/pay/wepayez/wxapp', false, 'post', data)
@@ -273,13 +259,13 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/pay/payxpert/wxapp', false, 'post', data)
   },
   wxpayIPaynow: (data) => {
-    return request('/pay/ipaynow/wxapp', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/ipaynow/wxapp', false, 'post', data)
   },
   ccvvPayWxapp: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/pay/ccvv/wxapp', false, 'post', data)
   },
   wxpayAirwallex: (data) => {
-    return request('/pay/airwallex/wxapp', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/pay/airwallex/wxapp', false, 'post', data)
   },
   wxSphGetpaymentparams: (token, orderId) => {
     return request(COMMON_BASE_URL + subDomain + '/pay/wxsph/getpaymentparams', false, 'post', { token, orderId })
@@ -380,7 +366,7 @@ module.exports = {
     })
   },
   wxmpAuth: data => {
-    return request('/user/wxmp/auth', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxmp/auth', false, 'post', data)
   },
   register_complex: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/user/wxapp/register/complex', false, 'post', data)
@@ -457,7 +443,7 @@ module.exports = {
     })
   },
   goodsStatistics: data => {
-    return request('/shop/goods/statistics/days', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/shop/goods/statistics/days', false, 'post', data)
   },
   goodsUseless: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/useful', false, 'post', data)
@@ -508,9 +494,6 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/his/delete', false, 'post', {
       token, id, goodsId
     })
-  },
-  goodsFavList: data => {
-    return request('/shop/goods/fav/list', true, 'post', data)
   },
   goodsFavListV2: data => {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/fav/list/v2', false, 'post', data)
@@ -610,11 +593,6 @@ module.exports = {
       token
     })
   },
-  queryAddress: (token) => {
-    return request('/user/shipping-address/list', true, 'get', {
-      token
-    })
-  },
   queryAddressV2: data => {
     return request(COMMON_BASE_URL + subDomain + '/user/shipping-address/list/v2', false, 'post', data)
   },
@@ -670,22 +648,20 @@ module.exports = {
   pingtuanMyJoined: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/shop/goods/pingtuan/my-join-list', false, 'post', data)
   },
-  friendlyPartnerList: (type = '') => {
-    return request('/friendly-partner/list', true, 'post', {
-      type
-    })
-  },
   friendlyPartnerListV2: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/friendly-partner/list', false, 'post', data)
   },
   friendList: (data) => {
-    return request('/user/friend/list', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/friend/list', false, 'post', data)
   },
   addFriend: (token, uid) => {
-    return request('/user/friend/add', true, 'post', { token, uid })
+    return request(COMMON_BASE_URL + subDomain + '/user/friend/add', false, 'post', { token, uid })
+  },
+  deleteFriend: (token, uid) => {
+    return request(COMMON_BASE_URL + subDomain + '/user/friend/delete', false, 'post', { token, uid })
   },
   friendUserDetail: (token, uid) => {
-    return request('/user/friend/detail', true, 'get', { token, uid })
+    return request(COMMON_BASE_URL + subDomain + '/user/friend/detail', false, 'get', { token, uid })
   },
   userImList: data => {
     return request(COMMON_BASE_URL + subDomain + '/userIm/list', false, 'post', data)
@@ -870,27 +846,6 @@ module.exports = {
       orderId
     })
   },
-  withDrawApply: (token, money) => {
-    return request('/user/withDraw/apply', true, 'post', {
-      money,
-      token
-    })
-  },
-  withDrawApplyV2: data => {
-    return request('/user/withDraw/apply', true, 'post', data)
-  },
-  withDrawDetail: (token, id) => {
-    return request('/user/withDraw/detail', true, 'get', {
-      token,
-      id
-    })
-  },
-  withDrawLogs: (data) => {
-    return request('/user/withDraw/list', true, 'post', data)
-  },
-  withDrawSetting: () => {
-    return request('/user/withDraw/setting', true, 'get')
-  },
   withDrawApplyV3: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/user/withdrawal/apply', true, 'post', data)
   },
@@ -905,27 +860,6 @@ module.exports = {
   },
   wxpayRequestMerchantTransferV2: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/user/withdrawal/requestMerchantTransfer', true, 'get', data);
-  },
-  province: () => {
-    return request('/common/region/v2/province', false, 'get')
-  },
-  nextRegion: (pid) => {
-    return request('/common/region/v2/child', false, 'get', {
-      pid
-    })
-  },
-  regionInfo: (id) => {
-    return request('/common/region/v2/info', false, 'get', {
-      id
-    })
-  },
-  regionInfoBatch: (ids) => {
-    return request('/common/region/v2/infoBatch', false, 'get', {
-      ids
-    })
-  },
-  regionSearch: data => {
-    return request('/common/region/v2/search', false, 'post', data)
   },
   provinceV2: () => {
     return request(COMMON_BASE_URL + subDomain + '/region/province', false, 'get')
@@ -963,9 +897,6 @@ module.exports = {
   cashLogsV3: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/user/cashLog/v2', false, 'post', data)
   },
-  statisticsComingOut: (data) => {
-    return request('/user/statisticsComingOut', true, 'post', data)
-  },
   statisticsComingOutV2: (data) => {
     return request(COMMON_BASE_URL + subDomain + '/user/statisticsComingOut', false, 'post', data)
   },
@@ -985,7 +916,7 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/payBill/pay', false, 'post', data)
   },
   vipLevel: () => {
-    return request('/config/vipLevel', true, 'get')
+    return request(COMMON_BASE_URL + subDomain + '/config/vipLevel', false, 'get')
   },
   fxSetting: () => {
     return request(COMMON_BASE_URL + subDomain + '/saleDistribution/setting', false, 'get')
@@ -1495,9 +1426,6 @@ module.exports = {
   mapDistance: (lat1, lng1, lat2, lng2) => {
     return request('/common/map/distance', false, 'get', { lat1, lng1, lat2, lng2 })
   },
-  mapDistanceNavigation: (key, mode, from, to) => {
-    return request('/common/map/qq/distance', false, 'post', { key, mode, from, to })
-  },
   mapQQAddress: (location = '', coord_type = '5') => {
     return request('/common/map/qq/address', false, 'get', { location, coord_type })
   },
@@ -1635,10 +1563,10 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/user/wxapp/bindOpenid', false, 'post', data)
   },
   bindWxmpOpenid: data => {
-    return request('/user/wxmp/bindOpenid', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxmp/bindOpenid', false, 'post', data)
   },
   wxmpOpenid: code => {
-    return request('/user/wxmp/openid', true, 'get', { code })
+    return request(COMMON_BASE_URL + subDomain + '/user/wxmp/openid', false, 'get', { code })
   },
   encryptedData: (code, encryptedData, iv) => {
     return request(COMMON_BASE_URL + subDomain + '/user/wxapp/decode/encryptedData', false, 'post', {
@@ -1867,10 +1795,10 @@ module.exports = {
     return request(COMMON_BASE_URL + subDomain + '/site/statistics', false, 'get')
   },
   authorization: (data) => {
-    return request('/user/wxmp/auth', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxmp/auth', false, 'post', data)
   },
   wxmpLogin: data => {
-    return request('/user/wxmp/login', true, 'post', data)
+    return request(COMMON_BASE_URL + subDomain + '/user/wxmp/login', false, 'post', data)
   },
   jssdkSign: (url) => {
     return request('/wx/jssdk/sign', true, 'post', { url })
@@ -1895,9 +1823,6 @@ module.exports = {
   },
   userBankUnBind: token => {
     return request(COMMON_BASE_URL + subDomain + '/userBank/unbind', false, 'post', { token })
-  },
-  commonIP: (ip) => {
-    return request('/common/ip', false, 'get', { ip })
   },
   commonIPV2: (ip = '') => {
     return request(COMMON_BASE_URL + subDomain + '/common/ip', false, 'get', { ip })
